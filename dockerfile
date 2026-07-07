@@ -2,10 +2,12 @@ FROM python:3.11
 
 WORKDIR /app
 
-COPY . .
+COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-EXPOSE 8501
+COPY . .
 
-CMD ["streamlit", "run", "src/app.py", "--server.address=0.0.0.0"]
+EXPOSE 10000
+
+CMD ["sh", "-c", "streamlit run src/app.py --server.address=0.0.0.0 --server.port=$PORT"]
