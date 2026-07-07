@@ -1,9 +1,12 @@
-from langchain_community.vectorstores import Chroma
+from dotenv import load_dotenv
 from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_ollama import OllamaLLM
+from langchain_community.vectorstores import Chroma
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+load_dotenv()
 
 embedding = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
+    model_name="sentence-transformers/paraphrase-MiniLM-L3-v2"
 )
 
 db = Chroma(
@@ -11,30 +14,40 @@ db = Chroma(
     embedding_function=embedding
 )
 
-llm = OllamaLLM(model="llama3")
+retriever = db.as_retriever()
+
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    temperature=0
+)
 
 def ask_question(question):
 
-    docs = db.similarity_search(question, k=3)
+    docs = retriever.invoke(question)
 
-    context = "\n\n".join(
+    context = "\n".join(
         [doc.page_content for doc in docs]
     )
 
     prompt = f"""
-You are an Enterprise Knowledge Assistant.
-
-Answer ONLY using the provided context.
+Answer only from the provided context.
 
 Context:
 {context}
 
 Question:
 {question}
-
-Answer:
 """
 
     response = llm.invoke(prompt)
 
-    return response
+    sources = []
+
+    for doc in docs:
+
+        source = doc.metadata.get("source")
+
+        if source not in sources:
+            sources.append(source)
+
+    return response.content, sources

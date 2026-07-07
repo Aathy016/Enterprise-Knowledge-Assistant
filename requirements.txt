@@ -4,3 +4,5 @@ chromadb
 sentence-transformers
 streamlit
 pypdf
+langchain_google_genai
+langchain-text-splitters

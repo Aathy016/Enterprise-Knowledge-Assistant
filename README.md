@@ -1,53 +1,114 @@
 # Enterprise Knowledge Assistant
 
-A Retrieval-Augmented Generation (RAG) application built using:
-
-- LangChain
-- ChromaDB
-- HuggingFace Embeddings
-- Ollama (Llama 3)
-- Streamlit
+A Retrieval-Augmented Generation (RAG) application that enables users to upload enterprise documents and ask questions using AI-powered semantic search.
 
 ## Features
 
-- PDF document ingestion
-- Document chunking
-- Vector embeddings
-- Semantic search
-- AI-powered question answering
+- PDF Upload through Streamlit UI
+- Automatic Document Ingestion
+- Document Chunking
+- Vector Embeddings using HuggingFace
+- ChromaDB Vector Store
+- Semantic Search
+- AI-Powered Question Answering using Google Gemini
+- Source Citations
+- Docker Support
+- Interactive Chat Interface
+- Knowledge Base Rebuild from UI
+
+---
+
+## Tech Stack
+
+- Python
+- Streamlit
+- LangChain
+- ChromaDB
+- HuggingFace Embeddings
+- Google Gemini
+- PyPDF
+- Docker
+
+---
 
 ## Architecture
 
-PDFs
-↓
-Chunking
-↓
-Embeddings
-↓
-ChromaDB
-↓
+PDF Documents
+        │
+        ▼
+PDF Loader
+        │
+        ▼
+Text Chunking
+        │
+        ▼
+HuggingFace Embeddings
+        │
+        ▼
+ChromaDB Vector Store
+        │
+        ▼
 Retriever
-↓
-Llama 3
-↓
-Answer
+        │
+        ▼
+Google Gemini
+        │
+        ▼
+Answer + Source Citations
 
-## Setup
+---
 
-1. Install dependencies
+## Project Structure
 
-pip install -r requirements.txt
+Enterprise-Knowledge-Assistant/
 
-2. Install Ollama
+├── Runbooks/
 
-3. Pull model
+│   ├── Azure_Operations_Guide.pdf
 
-ollama pull llama3
+│   ├── Kubernetes_Runbook.pdf
 
-4. Create Vector DB
+│   └── Terraform_Guide.pdf
 
-python src/ingest.py
+│
 
-5. Run Application
+├── chroma_db/
 
-streamlit run src/app.py
+│
+
+├── src/
+
+│   ├── app.py
+
+│   ├── ingest.py
+
+│   ├── rag_pipeline.py
+
+│
+
+├── screenshots/
+
+│
+
+├── requirements.txt
+
+├── Dockerfile
+
+├── .dockerignore
+
+├── .gitignore
+
+├── .env
+
+└── README.md
+
+---
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/Aathy016/Enterprise-Knowledge-Assistant.git
+
+cd Enterprise-Knowledge-Assistant
