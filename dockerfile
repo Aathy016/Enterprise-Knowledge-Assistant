@@ -8,6 +8,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-EXPOSE 10000
+EXPOSE 8501
 
-CMD ["sh", "-c", "streamlit run src/app.py --server.address=0.0.0.0 --server.port=$PORT"]
+CMD ["streamlit", "run", "src/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
